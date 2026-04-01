@@ -1,0 +1,77 @@
+<mvc:View
+    controllerName="listademateriais.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+>
+    <Page
+        id="page"
+        title="{i18n>title}"
+    >
+        <Table
+            id="tabelaMateriais"
+            items="{
+			path: '/Cadastro',
+			sorter: {
+				path: 'NumMat'
+			}
+		}"
+        >
+            <headerToolbar>
+                <OverflowToolbar>
+                    <Title
+                        text="Produtos"
+                        level="H2"
+                    />
+                    <ToolbarSpacer />
+                    <Input
+                        id="inputQtd"
+                        placeholder="Qtde."
+                        width="100px"
+                        fieldWidth="60%"
+                    />
+                    <Button
+                        text="Filtro"
+                        type="Emphasized"
+                        press="onFiltro"
+                    />
+                </OverflowToolbar>
+            </headerToolbar>
+            <columns>
+                <Column>
+                    <Text text="ID" />
+                </Column>
+                <Column>
+                    <Text text="Número Material" />
+                </Column>
+                <Column>
+                    <Text text="Nome" />
+                </Column>
+                <Column>
+                    <Text text="Descrição" />
+                </Column>
+            </columns>
+            <items>
+                <ColumnListItem
+                    vAlign="Middle"
+                    type="Navigation"
+                >
+                    <cells>
+                        <Text
+                            text="{ID}"
+                            wrapping="false"
+                        />
+                        <Text
+                            text="{NumMat}"
+                            wrapping="false"
+                        />
+                        <Text
+                            text="{Nome}"
+                            wrapping="false"
+                        />
+                        <Text text="{Descr}" />
+                    </cells>
+                </ColumnListItem>
+            </items>
+        </Table>
+    </Page>
+</mvc:View>
